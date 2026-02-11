@@ -9,3 +9,18 @@ depend:
 commands:
   soulbound:
     permission: soulbound.command
+permissions:
+  soulbound.command.reload:
+    default: op
+  soulbound.command.add:
+    default: op
+  soulbound.command.remove:
+    default: op
+  soulbound.command.list:
+    default: op
+  soulbound.command.apply:
+    default: op
+  soulbound.bypass:
+    default: op
+  soulbound.see-details:
+    default: op

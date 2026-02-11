@@ -1,9 +1,8 @@
 package net.azisaba.soulbound.listener;
 
-import de.epiceric.shopchest.event.ShopBuySellEvent;
+import java.util.UUID;
 import net.azisaba.soulbound.Soulbound;
 import net.azisaba.soulbound.util.ItemUtil;
-import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.block.ShulkerBox;
 import org.bukkit.entity.ItemFrame;
@@ -22,12 +21,9 @@ import org.bukkit.event.inventory.InventoryPickupItemEvent;
 import org.bukkit.event.inventory.InventoryType;
 import org.bukkit.event.player.PlayerArmorStandManipulateEvent;
 import org.bukkit.event.player.PlayerAttemptPickupItemEvent;
-import org.bukkit.event.player.PlayerCommandPreprocessEvent;
 import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
-
-import java.util.UUID;
 
 public class SoulboundListener implements Listener {
     private final Soulbound plugin;
