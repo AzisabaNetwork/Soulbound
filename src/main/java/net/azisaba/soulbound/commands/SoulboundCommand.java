@@ -1,5 +1,10 @@
 package net.azisaba.soulbound.commands;
 
+import java.util.Collections;
+import java.util.List;
+import java.util.UUID;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 import net.azisaba.loreeditor.api.item.CraftItemStack;
 import net.azisaba.loreeditor.api.item.tag.CompoundTag;
 import net.azisaba.soulbound.Soulbound;
@@ -15,13 +20,8 @@ import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.Collections;
-import java.util.List;
-import java.util.UUID;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
-
 public class SoulboundCommand implements TabExecutor {
+    public static final String BASE_PERMISSION = "soulbound.command";
     private final Soulbound plugin;
 
     public SoulboundCommand(Soulbound plugin) {
@@ -36,9 +36,11 @@ public class SoulboundCommand implements TabExecutor {
         }
         switch (args[0]) {
             case "reload":
+                if(!sender.hasPermission(BASE_PERMISSION + ".reload")) return false;
                 plugin.reloadConfig();
                 break;
             case "add": {
+                if(!sender.hasPermission(BASE_PERMISSION + ".add")) return false;
                 Player player = (Player) sender;
                 String mythicType = args.length > 1 ? args[1] : ItemUtil.getMythicType(player.getInventory().getItemInMainHand());
                 if (mythicType != null) {
@@ -51,6 +53,7 @@ public class SoulboundCommand implements TabExecutor {
                 break;
             }
             case "remove": {
+                if(!sender.hasPermission(BASE_PERMISSION + ".remove")) return false;
                 Player player = (Player) sender;
                 String mythicType = args.length > 1 ? args[1] : ItemUtil.getMythicType(player.getInventory().getItemInMainHand());
                 if (mythicType != null) {
@@ -63,9 +66,11 @@ public class SoulboundCommand implements TabExecutor {
                 break;
             }
             case "list":
+                if(!sender.hasPermission(BASE_PERMISSION + ".list")) return false;
                 sender.sendMessage(String.join(", ", plugin.getSoulboundMythicItems()));
                 break;
             case "apply": {
+                if(!sender.hasPermission(BASE_PERMISSION + ".apply")) return false;
                 if (args.length == 1) {
                     sender.sendMessage(ChatColor.RED + "/soulbound apply <uuid or name>");
                     return true;
@@ -93,7 +98,7 @@ public class SoulboundCommand implements TabExecutor {
     @Override
     public @Nullable List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String alias, @NotNull String[] args) {
         if (args.length == 1) {
-            return Stream.of("reload", "add", "remove", "list", "apply").filter(s -> s.startsWith(args[0])).collect(Collectors.toList());
+            return Stream.of("reload", "add", "remove", "list", "apply").filter(s -> s.startsWith(args[0]) && sender.hasPermission(BASE_PERMISSION + "." + s)).collect(Collectors.toList());
         }
         return Collections.emptyList();
     }
