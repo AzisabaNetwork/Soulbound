@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   build:
-    name: Build with Java ${{ matrix.java }} for Minecraft ${{ matrix.mc }}
+    name: Build with Java ${{ matrix.java }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
 
@@ -26,11 +26,9 @@ jobs:
       fail-fast: false
       matrix:
         java:
-          - "8"
+          - "21"
         os:
           - "ubuntu-latest"
-        mc:
-          - "1.15.2"
 
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
@@ -48,5 +46,5 @@ jobs:
       - name: Upload a Build Artifact
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
-          name: artifact-${{ matrix.java }}-${{ matrix.mc }}
+          name: artifact-${{ matrix.java }}
           path: build/libs/
