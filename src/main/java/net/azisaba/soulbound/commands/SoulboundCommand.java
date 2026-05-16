@@ -5,16 +5,18 @@ import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
-import net.azisaba.loreeditor.api.item.CraftItemStack;
-import net.azisaba.loreeditor.api.item.tag.CompoundTag;
 import net.azisaba.soulbound.Soulbound;
 import net.azisaba.soulbound.util.ItemUtil;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.item.component.CustomData;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabExecutor;
+import org.bukkit.craftbukkit.inventory.CraftItemStack;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
@@ -83,12 +85,12 @@ public class SoulboundCommand implements TabExecutor {
                 }
                 //noinspection deprecation
                 UUID uuid = args[1].length() == 36 ? UUID.fromString(args[1]) : Bukkit.getOfflinePlayer(args[1]).getUniqueId();
-                net.azisaba.loreeditor.api.item.ItemStack nms = CraftItemStack.STATIC.asNMSCopy(stack);
+                net.minecraft.world.item.ItemStack nms = CraftItemStack.asNMSCopy(stack);
                 if (nms == null) throw new RuntimeException("item is null?");
-                CompoundTag tag = nms.getOrCreateTag();
-                tag.setString("soulbound", uuid.toString());
-                nms.setTag(tag);
-                player.getInventory().setItemInMainHand(CraftItemStack.STATIC.asCraftMirror(nms));
+                CompoundTag tag = nms.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.of(new CompoundTag())).copyTag();
+                tag.putString("soulbound", uuid.toString());
+                nms.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
+                player.getInventory().setItemInMainHand(CraftItemStack.asCraftMirror(nms));
                 break;
             }
         }

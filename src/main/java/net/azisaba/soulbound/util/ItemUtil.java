@@ -1,7 +1,10 @@
 package net.azisaba.soulbound.util;
 
-import net.azisaba.loreeditor.api.item.CraftItemStack;
-import net.azisaba.loreeditor.api.item.tag.CompoundTag;
+import io.lumine.mythic.bukkit.MythicBukkit;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.item.component.CustomData;
+import org.bukkit.craftbukkit.inventory.CraftItemStack;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
@@ -17,18 +20,17 @@ public class ItemUtil {
     @Contract("null, _ -> null")
     public static @Nullable String getStringTag(@Nullable ItemStack stack, @NotNull String key) {
         if (stack == null || stack.getType().isAir()) return null;
-        net.azisaba.loreeditor.api.item.ItemStack nms = CraftItemStack.STATIC.asNMSCopy(stack);
+        net.minecraft.world.item.ItemStack nms = CraftItemStack.asNMSCopy(stack);
         if (nms == null) return null;
-        CompoundTag tag = nms.getTag();
+        CustomData tag = nms.get(DataComponents.CUSTOM_DATA);
         if (tag == null) return null;
-        return tag.getString(key);
+        return tag.copyTag().getString(key).orElse(null);
     }
 
     @Contract("null -> null")
     public static @Nullable String getMythicType(@Nullable ItemStack stack) {
-        String type = getStringTag(stack, "MYTHIC_TYPE");
-        if (type == null || type.isEmpty()) return null;
-        return type;
+        if(stack == null || stack.getType().isAir()) return null;
+        return MythicBukkit.inst().getItemManager().getMythicTypeFromItem(stack);
     }
 
     @Contract("null -> null")
