@@ -1,7 +1,5 @@
 package net.azisaba.soulbound.listener;
 
-import net.azisaba.loreeditor.api.item.CraftItemStack;
-import net.azisaba.loreeditor.api.item.tag.CompoundTag;
 import net.azisaba.soulbound.Soulbound;
 import net.azisaba.soulbound.util.ItemUtil;
 import org.bukkit.Bukkit;
@@ -27,13 +25,8 @@ public class MythicListener implements Listener {
                 ItemStack item = inventory.getItem(i);
                 if (item == null) continue;
                 if (plugin.getSoulboundMythicItems().contains(ItemUtil.getMythicType(item))) {
-                    net.azisaba.loreeditor.api.item.ItemStack nms = CraftItemStack.STATIC.asNMSCopy(item);
-                    if (nms != null) {
-                        CompoundTag tag = nms.getOrCreateTag();
-                        tag.setString("soulbound", e.getPlayer().getUniqueId().toString());
-                        nms.setTag(tag);
-                        inventory.setItem(i, CraftItemStack.STATIC.asCraftMirror(nms));
-                    }
+                    ItemStack applied = ItemUtil.applySoulbound(item, e.getPlayer().getUniqueId());
+                    inventory.setItem(i, applied);
                 }
             }
         }, 20 * 5);

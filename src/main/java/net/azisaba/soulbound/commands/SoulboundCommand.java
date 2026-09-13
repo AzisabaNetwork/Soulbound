@@ -85,12 +85,9 @@ public class SoulboundCommand implements TabExecutor {
                 }
                 //noinspection deprecation
                 UUID uuid = args[1].length() == 36 ? UUID.fromString(args[1]) : Bukkit.getOfflinePlayer(args[1]).getUniqueId();
-                net.minecraft.world.item.ItemStack nms = CraftItemStack.asNMSCopy(stack);
-                if (nms == null) throw new RuntimeException("item is null?");
-                CompoundTag tag = nms.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.of(new CompoundTag())).copyTag();
-                tag.putString("soulbound", uuid.toString());
-                nms.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
-                player.getInventory().setItemInMainHand(CraftItemStack.asCraftMirror(nms));
+                ItemStack applied = ItemUtil.applySoulbound(stack, uuid);
+                player.getInventory().setItemInMainHand(applied);
+                sender.sendMessage(ChatColor.GREEN + "Applied soulbound (" + uuid + ") to item");
                 break;
             }
         }
